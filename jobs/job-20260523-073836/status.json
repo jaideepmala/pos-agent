@@ -1,0 +1,220 @@
+{
+  "jobId": "job-20260523-073836",
+  "status": "ai_apply_complete",
+  "request": "fix existing frontend lint errors",
+  "createdAt": "2026-05-23T07:38:36.905Z",
+  "steps": [
+    {
+      "name": "request_saved",
+      "status": "done",
+      "at": "2026-05-23T07:38:36.905Z"
+    },
+    {
+      "name": "checks_started",
+      "status": "running",
+      "at": "2026-05-23T07:46:53.128Z"
+    },
+    {
+      "name": "frontend_build",
+      "status": "pass",
+      "at": "2026-05-23T07:46:53.685Z",
+      "log": "frontend-build.log"
+    },
+    {
+      "name": "backend_check",
+      "status": "pass",
+      "at": "2026-05-23T07:46:54.051Z",
+      "log": "backend-check.log"
+    },
+    {
+      "name": "checks_completed",
+      "status": "checks_passed",
+      "at": "2026-05-23T07:46:54.051Z"
+    },
+    {
+      "name": "frontend_branch_started",
+      "status": "running",
+      "at": "2026-05-23T07:48:21.590Z",
+      "branch": "ai/job-20260523-073836"
+    },
+    {
+      "name": "frontend_branch_created",
+      "status": "done",
+      "at": "2026-05-23T07:48:23.065Z",
+      "branch": "ai/job-20260523-073836"
+    },
+    {
+      "name": "frontend_change_note_created",
+      "status": "done",
+      "at": "2026-05-23T07:50:03.393Z",
+      "branch": "ai/job-20260523-073836",
+      "file": ".agent-jobs/job-20260523-073836.md"
+    },
+    {
+      "name": "frontend_change_note_committed",
+      "status": "done",
+      "at": "2026-05-23T07:50:03.478Z",
+      "branch": "ai/job-20260523-073836",
+      "file": ".agent-jobs/job-20260523-073836.md"
+    },
+    {
+      "name": "frontend_push_started",
+      "status": "running",
+      "at": "2026-05-23T07:51:06.857Z",
+      "branch": "ai/job-20260523-073836"
+    },
+    {
+      "name": "frontend_branch_pushed",
+      "status": "done",
+      "at": "2026-05-23T07:51:08.632Z",
+      "branch": "ai/job-20260523-073836"
+    },
+    {
+      "name": "frontend_pr_started",
+      "status": "running",
+      "at": "2026-05-23T07:52:32.855Z",
+      "branch": "ai/job-20260523-073836"
+    },
+    {
+      "name": "frontend_pr_created",
+      "status": "done",
+      "at": "2026-05-23T07:52:35.032Z",
+      "branch": "ai/job-20260523-073836",
+      "prUrl": "https://github.com/jaideepmala/restaurant-pos/pull/1"
+    },
+    {
+      "name": "frontend_review_started",
+      "status": "running",
+      "at": "2026-05-23T07:54:25.176Z",
+      "prUrl": "https://github.com/jaideepmala/restaurant-pos/pull/1"
+    },
+    {
+      "name": "frontend_review_commented",
+      "status": "done",
+      "at": "2026-05-23T07:54:26.468Z",
+      "prUrl": "https://github.com/jaideepmala/restaurant-pos/pull/1",
+      "file": "frontend-review.md"
+    },
+    {
+      "name": "frontend_revision_started",
+      "status": "running",
+      "at": "2026-05-23T07:55:50.121Z",
+      "branch": "ai/job-20260523-073836"
+    },
+    {
+      "name": "frontend_revision_committed",
+      "status": "done",
+      "at": "2026-05-23T07:55:50.219Z",
+      "branch": "ai/job-20260523-073836",
+      "file": ".agent-jobs/job-20260523-073836.md"
+    },
+    {
+      "name": "frontend_revision_pushed",
+      "status": "done",
+      "at": "2026-05-23T07:55:51.917Z",
+      "branch": "ai/job-20260523-073836"
+    },
+    {
+      "name": "frontend_revision_commented",
+      "status": "done",
+      "at": "2026-05-23T07:55:53.518Z",
+      "prUrl": "https://github.com/jaideepmala/restaurant-pos/pull/1"
+    },
+    {
+      "name": "frontend_ai_plan_started",
+      "status": "running",
+      "at": "2026-05-23T07:57:40.384Z"
+    },
+    {
+      "name": "frontend_ai_plan_created",
+      "status": "done",
+      "at": "2026-05-23T07:57:42.788Z",
+      "file": "frontend-ai-plan.md",
+      "prUrl": "https://github.com/jaideepmala/restaurant-pos/pull/1"
+    },
+    {
+      "name": "frontend_ai_apply_started",
+      "status": "running",
+      "at": "2026-05-23T07:59:58.440Z",
+      "branch": "ai/job-20260523-073836"
+    },
+    {
+      "name": "frontend_ai_apply_files_updated",
+      "status": "done",
+      "at": "2026-05-23T07:59:58.503Z",
+      "files": "src/pages/POS.jsx, src/pages/Kitchen.jsx"
+    },
+    {
+      "name": "frontend_ai_apply_lint",
+      "status": "fail",
+      "at": "2026-05-23T07:59:59.612Z",
+      "log": "frontend-ai-apply-lint.log"
+    },
+    {
+      "name": "frontend_ai_apply_build",
+      "status": "pass",
+      "at": "2026-05-23T08:00:00.025Z",
+      "log": "frontend-ai-apply-build.log"
+    },
+    {
+      "name": "frontend_ai_apply_committed",
+      "status": "done",
+      "at": "2026-05-23T08:00:00.062Z",
+      "branch": "ai/job-20260523-073836"
+    },
+    {
+      "name": "frontend_ai_apply_pushed",
+      "status": "done",
+      "at": "2026-05-23T08:00:01.884Z",
+      "branch": "ai/job-20260523-073836"
+    },
+    {
+      "name": "frontend_ai_apply_commented",
+      "status": "done",
+      "at": "2026-05-23T08:00:03.405Z",
+      "prUrl": "https://github.com/jaideepmala/restaurant-pos/pull/1"
+    },
+    {
+      "name": "frontend_ai_apply_hooks_started",
+      "status": "running",
+      "at": "2026-05-23T08:03:09.220Z"
+    },
+    {
+      "name": "frontend_ai_apply_hooks_lint",
+      "status": "pass",
+      "at": "2026-05-23T08:03:09.224Z",
+      "log": "manual-lint-pass"
+    },
+    {
+      "name": "frontend_ai_apply_hooks_build",
+      "status": "pass",
+      "at": "2026-05-23T08:03:09.224Z",
+      "log": "manual-build-pass"
+    },
+    {
+      "name": "frontend_ai_apply_hooks_committed",
+      "status": "done",
+      "at": "2026-05-23T08:04:27.742Z",
+      "branch": "ai/job-20260523-073836",
+      "commit": "0b6a718"
+    },
+    {
+      "name": "frontend_ai_apply_hooks_pushed",
+      "status": "done",
+      "at": "2026-05-23T08:04:27.745Z",
+      "branch": "ai/job-20260523-073836"
+    },
+    {
+      "name": "frontend_ai_apply_hooks_commented",
+      "status": "done",
+      "at": "2026-05-23T08:04:27.745Z",
+      "prUrl": "https://github.com/jaideepmala/restaurant-pos/pull/1"
+    }
+  ],
+  "branches": {
+    "frontend": "ai/job-20260523-073836"
+  },
+  "prs": {
+    "frontend": "https://github.com/jaideepmala/restaurant-pos/pull/1"
+  }
+}

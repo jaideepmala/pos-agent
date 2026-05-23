@@ -1,0 +1,40 @@
+{
+  "jobId": "job-20260523-081612",
+  "status": "codex_builder_failed",
+  "request": "add a small settings helper text under the restaurant tables input",
+  "createdAt": "2026-05-23T08:16:12.347Z",
+  "steps": [
+    {
+      "name": "request_saved",
+      "status": "done",
+      "at": "2026-05-23T08:16:12.347Z"
+    },
+    {
+      "name": "frontend_branch_started",
+      "status": "running",
+      "at": "2026-05-23T08:16:12.349Z",
+      "branch": "ai/job-20260523-081612"
+    },
+    {
+      "name": "frontend_branch_created",
+      "status": "done",
+      "at": "2026-05-23T08:16:14.303Z",
+      "branch": "ai/job-20260523-081612"
+    },
+    {
+      "name": "frontend_codex_builder_started",
+      "status": "running",
+      "at": "2026-05-23T08:16:14.304Z",
+      "branch": "ai/job-20260523-081612"
+    },
+    {
+      "name": "frontend_codex_builder_completed",
+      "status": "fail",
+      "at": "2026-05-23T08:16:14.305Z",
+      "file": "frontend-codex-builder.md"
+    }
+  ],
+  "branches": {
+    "frontend": "ai/job-20260523-081612"
+  }
+}

@@ -1,0 +1,1 @@
+add a short helper text under the service charge input

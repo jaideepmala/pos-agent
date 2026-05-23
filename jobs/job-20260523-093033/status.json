@@ -1,0 +1,46 @@
+{
+  "jobId": "job-20260523-093033",
+  "status": "codex_builder_interrupted",
+  "request": "add a small settings helper text under the restaurant tables input",
+  "createdAt": "2026-05-23T09:30:33.756Z",
+  "steps": [
+    {
+      "name": "request_saved",
+      "status": "done",
+      "at": "2026-05-23T09:30:33.756Z"
+    },
+    {
+      "name": "frontend_branch_started",
+      "status": "running",
+      "at": "2026-05-23T09:30:33.760Z",
+      "branch": "ai/job-20260523-093033"
+    },
+    {
+      "name": "frontend_branch_created",
+      "status": "done",
+      "at": "2026-05-23T09:30:35.210Z",
+      "branch": "ai/job-20260523-093033"
+    },
+    {
+      "name": "frontend_codex_builder_started",
+      "status": "running",
+      "at": "2026-05-23T09:30:35.210Z",
+      "branch": "ai/job-20260523-093033"
+    },
+    {
+      "name": "frontend_codex_builder_completed",
+      "status": "fail",
+      "at": "2026-05-23T09:31:42.446Z",
+      "file": "frontend-codex-builder.md"
+    },
+    {
+      "name": "frontend_codex_builder_interrupted",
+      "status": "fail",
+      "at": "2026-05-23T09:32:10.027Z",
+      "reason": "Stopped stuck Codex process; launcher patched to close stdin."
+    }
+  ],
+  "branches": {
+    "frontend": "ai/job-20260523-093033"
+  }
+}

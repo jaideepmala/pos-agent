@@ -1,0 +1,127 @@
+{
+  "jobId": "job-20260523-095031",
+  "status": "codex_pr_ready",
+  "request": "add a short helper text under the service charge input",
+  "createdAt": "2026-05-23T09:50:31.809Z",
+  "steps": [
+    {
+      "name": "request_saved",
+      "status": "done",
+      "at": "2026-05-23T09:50:31.809Z"
+    },
+    {
+      "name": "codex_queued",
+      "status": "done",
+      "at": "2026-05-23T09:50:31.811Z",
+      "target": "frontend"
+    },
+    {
+      "name": "frontend_branch_started",
+      "status": "running",
+      "at": "2026-05-23T09:50:32.174Z",
+      "branch": "ai/job-20260523-095031"
+    },
+    {
+      "name": "frontend_branch_created",
+      "status": "done",
+      "at": "2026-05-23T09:50:34.453Z",
+      "branch": "ai/job-20260523-095031"
+    },
+    {
+      "name": "frontend_codex_builder_started",
+      "status": "running",
+      "at": "2026-05-23T09:50:34.453Z",
+      "branch": "ai/job-20260523-095031"
+    },
+    {
+      "name": "frontend_codex_builder_completed",
+      "status": "done",
+      "at": "2026-05-23T09:51:25.062Z",
+      "file": "frontend-codex-builder.md"
+    },
+    {
+      "name": "frontend_codex_builder_lint",
+      "status": "pass",
+      "at": "2026-05-23T09:51:25.950Z",
+      "log": "frontend-codex_builder-lint.log"
+    },
+    {
+      "name": "frontend_codex_builder_build",
+      "status": "pass",
+      "at": "2026-05-23T09:51:26.321Z",
+      "log": "frontend-codex_builder-build.log"
+    },
+    {
+      "name": "frontend_codex_reviewer_started",
+      "status": "running",
+      "at": "2026-05-23T09:51:26.337Z"
+    },
+    {
+      "name": "frontend_codex_reviewer_completed",
+      "status": "done",
+      "at": "2026-05-23T09:52:16.623Z",
+      "file": "frontend-codex-review.md"
+    },
+    {
+      "name": "frontend_codex_fixer_skipped",
+      "status": "done",
+      "at": "2026-05-23T09:52:16.624Z",
+      "reason": "Reviewer reported no required fixes."
+    },
+    {
+      "name": "frontend_codex_changes_committed",
+      "status": "done",
+      "at": "2026-05-23T09:52:16.691Z",
+      "branch": "ai/job-20260523-095031"
+    },
+    {
+      "name": "frontend_push_started",
+      "status": "running",
+      "at": "2026-05-23T09:52:16.691Z",
+      "branch": "ai/job-20260523-095031"
+    },
+    {
+      "name": "frontend_branch_pushed",
+      "status": "done",
+      "at": "2026-05-23T09:52:18.645Z",
+      "branch": "ai/job-20260523-095031"
+    },
+    {
+      "name": "frontend_pr_started",
+      "status": "running",
+      "at": "2026-05-23T09:52:18.648Z",
+      "branch": "ai/job-20260523-095031"
+    },
+    {
+      "name": "frontend_pr_created",
+      "status": "done",
+      "at": "2026-05-23T09:52:21.219Z",
+      "branch": "ai/job-20260523-095031",
+      "prUrl": "https://github.com/jaideepmala/restaurant-pos/pull/5"
+    },
+    {
+      "name": "frontend_codex_summary_commented",
+      "status": "done",
+      "at": "2026-05-23T09:52:22.562Z",
+      "prUrl": "https://github.com/jaideepmala/restaurant-pos/pull/5"
+    },
+    {
+      "name": "workflow_error",
+      "status": "fail",
+      "at": "2026-05-23T09:52:22.737Z",
+      "message": "ETELEGRAM: 400 Bad Request: inline keyboard button URL 'http://localhost:8787' is invalid: Wrong HTTP URL"
+    },
+    {
+      "name": "telegram_keyboard_fixed",
+      "status": "done",
+      "at": "2026-05-23T09:53:24.444Z",
+      "note": "Dashboard localhost URL removed from inline buttons."
+    }
+  ],
+  "branches": {
+    "frontend": "ai/job-20260523-095031"
+  },
+  "prs": {
+    "frontend": "https://github.com/jaideepmala/restaurant-pos/pull/5"
+  }
+}

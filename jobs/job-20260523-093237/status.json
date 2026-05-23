@@ -1,0 +1,126 @@
+{
+  "jobId": "job-20260523-093237",
+  "status": "codex_pr_needs_review",
+  "request": "add a small settings helper text under the restaurant tables input",
+  "createdAt": "2026-05-23T09:32:37.850Z",
+  "steps": [
+    {
+      "name": "request_saved",
+      "status": "done",
+      "at": "2026-05-23T09:32:37.850Z"
+    },
+    {
+      "name": "frontend_branch_started",
+      "status": "running",
+      "at": "2026-05-23T09:32:37.852Z",
+      "branch": "ai/job-20260523-093237"
+    },
+    {
+      "name": "frontend_branch_created",
+      "status": "done",
+      "at": "2026-05-23T09:32:39.328Z",
+      "branch": "ai/job-20260523-093237"
+    },
+    {
+      "name": "frontend_codex_builder_started",
+      "status": "running",
+      "at": "2026-05-23T09:32:39.328Z",
+      "branch": "ai/job-20260523-093237"
+    },
+    {
+      "name": "frontend_codex_builder_completed",
+      "status": "done",
+      "at": "2026-05-23T09:33:23.299Z",
+      "file": "frontend-codex-builder.md"
+    },
+    {
+      "name": "frontend_codex_builder_lint",
+      "status": "fail",
+      "at": "2026-05-23T09:33:24.209Z",
+      "log": "frontend-codex_builder-lint.log"
+    },
+    {
+      "name": "frontend_codex_builder_build",
+      "status": "pass",
+      "at": "2026-05-23T09:33:24.627Z",
+      "log": "frontend-codex_builder-build.log"
+    },
+    {
+      "name": "frontend_codex_reviewer_started",
+      "status": "running",
+      "at": "2026-05-23T09:33:24.643Z"
+    },
+    {
+      "name": "frontend_codex_reviewer_completed",
+      "status": "done",
+      "at": "2026-05-23T09:34:00.556Z",
+      "file": "frontend-codex-review.md"
+    },
+    {
+      "name": "frontend_codex_fixer_started",
+      "status": "running",
+      "at": "2026-05-23T09:34:00.556Z"
+    },
+    {
+      "name": "frontend_codex_fixer_completed",
+      "status": "done",
+      "at": "2026-05-23T09:34:04.217Z",
+      "file": "frontend-codex-fixer.md"
+    },
+    {
+      "name": "frontend_codex_fixer_lint",
+      "status": "fail",
+      "at": "2026-05-23T09:34:05.107Z",
+      "log": "frontend-codex_fixer-lint.log"
+    },
+    {
+      "name": "frontend_codex_fixer_build",
+      "status": "pass",
+      "at": "2026-05-23T09:34:05.522Z",
+      "log": "frontend-codex_fixer-build.log"
+    },
+    {
+      "name": "frontend_codex_changes_committed",
+      "status": "done",
+      "at": "2026-05-23T09:34:05.560Z",
+      "branch": "ai/job-20260523-093237"
+    },
+    {
+      "name": "frontend_push_started",
+      "status": "running",
+      "at": "2026-05-23T09:34:05.561Z",
+      "branch": "ai/job-20260523-093237"
+    },
+    {
+      "name": "frontend_branch_pushed",
+      "status": "done",
+      "at": "2026-05-23T09:34:07.292Z",
+      "branch": "ai/job-20260523-093237"
+    },
+    {
+      "name": "frontend_pr_started",
+      "status": "running",
+      "at": "2026-05-23T09:34:07.294Z",
+      "branch": "ai/job-20260523-093237"
+    },
+    {
+      "name": "frontend_pr_created",
+      "status": "done",
+      "at": "2026-05-23T09:34:09.439Z",
+      "branch": "ai/job-20260523-093237",
+      "prUrl": "https://github.com/jaideepmala/restaurant-pos/pull/3"
+    },
+    {
+      "name": "frontend_codex_summary_commented",
+      "status": "done",
+      "at": "2026-05-23T09:34:10.663Z",
+      "prUrl": "https://github.com/jaideepmala/restaurant-pos/pull/3"
+    }
+  ],
+  "branches": {
+    "frontend": "ai/job-20260523-093237"
+  },
+  "prs": {
+    "frontend": "https://github.com/jaideepmala/restaurant-pos/pull/3"
+  }
+}
