@@ -8,6 +8,7 @@ const { CommandRunner } = require("./commandRunner");
 const { FileJobStore } = require("./jobStore");
 const { GitService } = require("./gitService");
 const { GitHubService } = require("./githubService");
+const { CodexService } = require("./codexService");
 const { NotificationService } = require("./notificationService");
 const { TelegramService } = require("./telegramService");
 const { runJob } = require("../workflow/runJob");
@@ -27,7 +28,20 @@ function createPhase1Workflow({ config, bot, logger = createLogger("phase1") }) 
     port: config.port,
   });
   const plannerAgent = new PlannerAgent({ logger: logger.child("planner") });
-  const coderAgent = new CoderAgent({ logger: logger.child("coder") });
+  const codexService = config.codex.enabled
+    ? new CodexService({
+        codexBin: config.codex.bin,
+        jobsDir: config.jobsDir,
+        commandRunner,
+        logger: logger.child("codex"),
+        sandbox: config.codex.sandbox,
+        timeoutMs: config.codex.timeoutMs,
+      })
+    : null;
+  const coderAgent = new CoderAgent({
+    logger: logger.child("coder"),
+    provider: codexService,
+  });
   const reviewerAgent = new ReviewerAgent({
     gitService,
     logger: logger.child("reviewer"),

@@ -67,11 +67,11 @@ Use:
 /agent backend your request here
 ```
 
-The default coder agent writes a scoped `.agent-jobs/<jobId>.md` artifact in the target repository. This makes the full branch, test, review, push, and PR path runnable. Product-code editing should be plugged in through `CoderAgent`'s `provider` option, for example a Codex provider.
+The default `/agent` coder now uses `CodexService` when `CODEX_CODER_ENABLED` is not set to `false`. Codex edits the checked-out repository, the workflow runs configured checks, and failed checks are sent back into Codex for up to three repair attempts. Set `CODEX_CODER_ENABLED=false` to fall back to the Phase 1 `.agent-jobs/<jobId>.md` note writer.
 
 ## Roadmap
 
 - Claude integration: implement an AI provider with structured JSON completion and inject it into planner/reviewer.
-- Codex integration: implement a coder provider that runs Codex in the checked-out repository and captures the generated diff.
+- Codex integration: extend the current coder provider with structured output, richer changed-file summaries, and targeted repair prompts per failing check.
 - Multi-agent execution: run separate security, correctness, and test reviewers, then merge findings.
 - Autonomous PR creation: enrich PR summaries with changed files, check logs, review findings, labels, and reviewer assignment.

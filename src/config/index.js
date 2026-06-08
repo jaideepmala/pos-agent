@@ -37,6 +37,9 @@ function loadConfig(env = process.env) {
     },
     codex: {
       bin: env.CODEX_BIN || "/Applications/Codex.app/Contents/Resources/codex",
+      enabled: env.CODEX_CODER_ENABLED !== "false",
+      sandbox: env.CODEX_CODER_SANDBOX || "workspace-write",
+      timeoutMs: Number(env.CODEX_CODER_TIMEOUT_MS || 20 * 60 * 1000),
     },
     repositories,
   };
