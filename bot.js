@@ -4,6 +4,8 @@ const path = require("path");
 const { execFile, spawn } = require("child_process");
 const express = require("express");
 const TelegramBot = require("node-telegram-bot-api");
+const { loadConfig } = require("./src/config");
+const { createPhase1Workflow } = require("./src/services/createPhase1Workflow");
 
 const token = process.env.TELEGRAM_BOT_TOKEN;
 const allowedUserId = Number(process.env.TELEGRAM_ALLOWED_USER_ID);
@@ -23,6 +25,10 @@ fs.mkdirSync(jobsDir, { recursive: true });
 const bot = new TelegramBot(token, { polling: true });
 const app = express();
 const activeJobs = new Set();
+const phase1Workflow = createPhase1Workflow({
+  config: loadConfig(),
+  bot,
+});
 
 function run(command, args, cwd) {
   return new Promise((resolve) => {
@@ -2102,6 +2108,65 @@ bot.on("message", async (msg) => {
     return;
   }
 
+  if (text.startsWith("/agent ")) {
+    const parts = text.split(/\s+/);
+    const target = parts[1];
+    const request = text.split(/\s+/).slice(2).join(" ").trim();
+
+    if (!repoPathForTarget(target) || !request) {
+      await bot.sendMessage(
+        msg.chat.id,
+        "Usage: /agent frontend your request here\nor: /agent backend your request here"
+      );
+      return;
+    }
+
+    const job = phase1Workflow.createJob({
+      request,
+      target,
+      telegram: {
+        chatId: msg.chat.id,
+        messageId: msg.message_id,
+        username: msg.from?.username,
+      },
+    });
+
+    await bot.sendMessage(
+      msg.chat.id,
+      [
+        "Agent workflow queued.",
+        "",
+        `Job: ${job.jobId}`,
+        `Repo: ${target}`,
+        `Request: ${request}`,
+        "",
+        "Planner -> coder -> tests -> reviewer -> PR",
+        "",
+        `Dashboard: http://localhost:${port}`
+      ].join("\n")
+    );
+
+    runBackground(msg.chat.id, job, async () => {
+      const completedJob = await phase1Workflow.run(job.jobId);
+      await bot.sendMessage(
+        msg.chat.id,
+        [
+          completedJob.status === "COMPLETED" ? "Agent workflow complete." : "Agent workflow stopped.",
+          "",
+          `Job: ${completedJob.jobId}`,
+          `Status: ${completedJob.status}`,
+          completedJob.repository?.featureBranch ? `Branch: ${completedJob.repository.featureBranch}` : "",
+          completedJob.results?.pullRequest?.url ? `PR: ${completedJob.results.pullRequest.url}` : "",
+          completedJob.error?.message ? `Error: ${truncateText(completedJob.error.message, 1200)}` : "",
+          "",
+          `Dashboard: http://localhost:${port}`
+        ].filter(Boolean).join("\n"),
+        jobActionKeyboard(completedJob)
+      );
+    });
+    return;
+  }
+
   if (text.startsWith("/codex ")) {
     const parts = text.split(/\s+/);
     const target = parts[1];
@@ -2537,6 +2602,7 @@ bot.on("message", async (msg) => {
       "/checks",
       "/jobs",
       "/job job-id",
+      "/agent frontend|backend your request here",
       "/auto frontend your request here",
       "/codex frontend|backend your request here",
       "/run job-id",
